@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About David Gilks — The I AM Project</title>
+  <meta name="description"
+    content="C. David Gilks is an internationally recognized expert in behavioral transformation, neuroscience-informed coaching, and integrated health systems. Learn about his journey and the I AM Project." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500&display=swap"
+    rel="stylesheet" />
+
+  <style>
+    /* ─── DESIGN TOKENS ─────────────────────────────────────────── */
+    :root {
+      --warm-taupe: #E8DFD8;
+      --warm-cream: #FAF7F2;
+      --soft-beige: #F0E6DC;
+      --warm-sand: #EDE4DC;
+      --dark-brown: #3D3834;
+      --mid-brown: #6B5F56;
+      --text-primary: #2C2420;
+      --text-secondary: #6B5F56;
+      --text-light: #9A8E87;
+      --accent-gold: #A8926E;
+      --accent-warm: #C4A882;
+      --white: #FFFFFF;
+      /* --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Inter', system-ui, sans-serif; */
+      --font-family: garamond, source-serif-pro, Georgia, Cambria, "Times New Roman", Times, serif;
+
+      --max-width: 1200px;
+      --section-pad: 96px 24px;
+    }
+
+    /* ─── RESET & BASE ──────────────────────────────────────────── */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      background: var(--warm-cream);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ─── UTILITY ───────────────────────────────────────────────── */
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    .section-label {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 4px;
+    }
+
+    .serif-heading {
+      font-family: var(--font-serif);
+      font-weight: 300;
+      line-height: 1.18;
+      color: var(--text-primary);
+    }
+
+    /* Ornament */
+    .ornament {
+      width: 48px;
+      height: 1px;
+      background: var(--accent-gold);
+      margin: 28px 0;
+    }
+
+    /* ─── BUTTONS ───────────────────────────────────────────────── */
+    .btn {
+      display: inline-block;
+      padding: 14px 12px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--dark-brown);
+      color: var(--warm-cream);
+    }
+
+    .btn-primary:hover {
+      background: #2a2420;
+      transform: translateY(-1px);
+    }
+
+    .btn-assessment {
+      display: inline-block;
+      padding: 18px 55px;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: none;
+      border-radius: 5px;
+    }
+
+    /* ─── NAVIGATION ────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(168, 146, 110, 0.15);
+      transition: background 0.3s ease;
+    }
+
+    .nav-inner {
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 40px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mobile-only {
+      display: none;
+    }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 24px;
+      height: 18px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      z-index: 110;
+    }
+
+    .nav-toggle span {
+      width: 100%;
+      height: 1.5px;
+      background-color: var(--text-primary);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-origin: center;
+    }
+
+    .nav-toggle.active span:nth-child(1) {
+      transform: translateY(8px) rotate(45deg);
+    }
+
+    .nav-toggle.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .nav-toggle.active span:nth-child(3) {
+      transform: translateY(-8px) rotate(-45deg);
+    }
+
+    .nav-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      background: rgba(239, 67, 44, 0.04);
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.4s ease;
+      z-index: 102;
+    }
+
+    .nav-logo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .nav-logo-main {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--text-primary);
+    }
+
+    .nav-logo-sub {
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-top: 3px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 46px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-links a.active {
+      color: var(--text-primary);
+      border-bottom: 1px solid var(--accent-gold);
+      padding-bottom: 2px;
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nav-newsletter {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s ease;
+      padding-bottom: 1px;
+    }
+
+    .nav-newsletter:hover {
+      border-color: var(--accent-gold);
+    }
+
+    .nav-register {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 9px 20px;
+      background: var(--dark-brown);
+      color: var(--warm-cream);
+      transition: background 0.2s ease;
+    }
+
+    .nav-register:hover {
+      background: #2a2420;
+    }
+
+    /* ─── PAGE HERO ─────────────────────────────────────────────── */
+    #page-hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: #2c2318;
+    }
+
+    .page-hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('aboutDavidHero.jpg');
+      /* background-image: url('https://kajabi-storefronts-production.kajabi-cdn.com/kajabi-storefronts-production/themes/566946/settings_images/EVT7C7l4RLaH4ltbskQN_DSC_8239copy_1_.jpg'); */
+      background-size: cover;
+      background-position: center 20%;
+      background-repeat: no-repeat;
+    }
+
+    .page-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg,
+          rgba(20, 13, 5, 0.90) 0%,
+          rgba(20, 13, 5, 0.35) 50%,
+          rgba(20, 13, 5, 0.05) 100%);
+    }
+
+    .page-hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 160px 40px 120px;
+      width: 100%;
+    }
+
+    .page-hero-eyebrow {
+      font-family: var(--font-sans);
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 25px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      opacity: 1;
+    }
+
+    .page-hero-eyebrow::before {
+      content: "";
+      width: 40px;
+      height: 1px;
+      background: var(--accent-gold);
+      flex-shrink: 0;
+    }
+
+    .page-hero-headline {
+      font-family: var(--font-serif);
+      font-size: clamp(56px, 8vw, 126px);
+      font-weight: 300;
+      line-height: 1.02;
+      color: #30200a;
+      margin-bottom: 28px;
+      letter-spacing: -0.02em;
+    }
+
+    .page-hero-headline em {
+      font-style: italic;
+      color: white;
+    }
+
+    .page-hero-sub {
+      font-size: 24px;
+      font-weight: 300;
+      line-height: 1.75;
+      color: rgb(244 233 216 / 87%);
+      max-width: 520px;
+      margin-bottom: 40px;
+    }
+
+    .page-hero-divider {
+      width: 56px;
+      height: 1px;
+      background: var(--accent-gold);
+      opacity: 0.6;
+    }
+
+    /* ─── BIO SECTIONS ──────────────────────────────────────────── */
+    .bio-section {
+      /* background: #f9f6f6; */
+      background: #e7e5e1c7;
+      padding: 96px 0;
+    }
+
+    .bio-section.bg-cream {
+      /* background: var(--warm-cream); */
+      background: #e8dfd8;
+    }
+
+    .bio-section.bg-taupe {
+      background: var(--warm-taupe);
+    }
+
+    .bio-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Grid layout */
+    /* Section 1: text (wide) left, image (narrow) right */
+    .bio-grid {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: 64px;
+      align-items: stretch;
+    }
+
+    /* Section 2: image (narrow) left, text (wide) right */
+    .bio-grid.reverse {
+      grid-template-columns: 5fr 7fr;
+    }
+
+    /* Section 2 — image comes first in DOM, keep its natural order */
+    .bio-grid.reverse .bio-img-col {
+      order: 1;
+    }
+
+    .bio-grid.reverse .bio-txt-col {
+      order: 2;
+    }
+
+    /* Image column — clean editorial style */
+    .bio-img-col {
+      position: relative;
+    }
+
+    .bio-img-col img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 580px;
+      object-fit: cover;
+      border-radius: 3px;
+      object-position: top center;
+      border: none;
+      box-shadow: 0 24px 80px rgba(44, 35, 24, 0.18);
+    }
+
+    /* Subtle gold accent bar in the gap beside image */
+    .bio-img-col::after {
+      content: '';
+      position: absolute;
+      top: 48px;
+      bottom: 48px;
+      width: 2px;
+      background: linear-gradient(to bottom, transparent, var(--accent-gold), transparent);
+      opacity: 0.5;
+      right: -32px;
+    }
+
+    /* Section 2: accent on LEFT side of image (gap is to its left) */
+    .bio-grid.reverse .bio-img-col::after {
+      right: auto;
+      left: -32px;
+    }
+
+    .bio-txt-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8px 0;
+    }
+
+    .bio-txt-col p,
+    .bio-block p {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 400;
+      line-height: 1.8;
+      color: #2a2420;
+      /* margin-bottom: 20px; */
+    }
+
+    .bio-txt-col p:last-child,
+    .bio-block p:last-child {
+      margin-bottom: 0;
+    }
+
+    .bio-txt-col p em,
+    .bio-block p em {
+      font-style: italic;
+      color: var(--mid-brown);
+    }
+
+    .bio-txt-col p strong,
+    .bio-block p strong {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* Full-width text block */
+    .bio-block {
+      max-width: 870px;
+      margin: 0 auto;
+      /* text-align: center; */
+    }
+
+    /* Section heading */
+    .bio-section-head {
+      /* margin-bottom: 44px; */
+    }
+
+    .bio-section-head h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(30px, 3.5vw, 46px);
+      font-weight: 300;
+      line-height: 1.18;
+      color: var(--text-primary);
+    }
+
+    /* Pull quote */
+    .pull-quote {
+      border-left: 3px solid var(--accent-gold);
+      padding: 20px 28px;
+      margin: 40px 0;
+      background: rgba(168, 146, 110, 0.07);
+    }
+
+    .pull-quote p {
+      font-family: var(--font-serif) !important;
+      font-size: clamp(19px, 2vw, 24px) !important;
+      font-style: italic !important;
+      color: var(--dark-brown) !important;
+      line-height: 1.6 !important;
+      margin-bottom: 0 !important;
+    }
+
+    /* ─── CREDENTIALS ────────────────────────────────────────────── */
+    #credentials {
+      background: var(--warm-taupe);
+      padding: 88px 0;
+    }
+
+    .cred-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    .cred-head {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 56px;
+    }
+
+    .cred-head h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 3vw, 42px);
+      font-weight: 300;
+      color: var(--text-primary);
+    }
+
+    .cred-head .ornament {
+      margin: 20px auto;
+    }
+
+    .cred-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .cred-card {
+      padding: 32px 28px;
+      background: var(--white);
+      border: 1px solid rgba(168, 146, 110, 0.18);
+      box-shadow: 0 8px 32px rgba(61, 56, 52, 0.06);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .cred-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(61, 56, 52, 0.10);
+    }
+
+    .cred-number {
+      font-family: var(--font-serif);
+      font-size: 44px;
+      font-weight: 300;
+      color: var(--accent-gold);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .cred-label {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .cred-desc {
+      font-size: 17px;
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--text-primary);
+    }
+
+    /* ─── FEATURED BLOG ──────────────────────────────────────────── */
+    #featured-blog {
+      background: var(--white);
+      padding: 80px 0;
+    }
+
+    .blog-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 40px;
+      text-align: center;
+    }
+
+    .blog-head {
+      margin-bottom: 44px;
+    }
+
+    .blog-head h2 {
+      font-family: var(--font-sans);
+      font-size: clamp(18px, 2vw, 24px);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .blog-card {
+      background: var(--warm-cream);
+      overflow: hidden;
+      border: 1px solid rgba(168, 146, 110, 0.12);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: block;
+    }
+
+    .blog-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(61, 56, 52, 0.12);
+    }
+
+    .blog-card-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .blog-card-body {
+      padding: 20px 18px;
+    }
+
+    .blog-card-title {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 400;
+      line-height: 1.35;
+      color: var(--text-primary);
+      transition: color 0.2s ease;
+    }
+
+    .blog-card:hover .blog-card-title {
+      color: var(--accent-gold);
+    }
+
+    /* ─── NEWSLETTER STRIP ───────────────────────────────────────── */
+    #newsletter {
+      background: var(--dark-brown);
+      padding: 96px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #newsletter::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 80% at 80% 50%, rgba(168, 146, 110, 0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 0% 100%, rgba(196, 168, 130, 0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .nl-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 40px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .nl-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 52px;
+    }
+
+    .nl-header .section-label {
+      color: var(--accent-warm);
+      /* margin-bottom: 12px; */
+    }
+
+    .nl-header h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(30px, 3.5vw, 48px);
+      font-weight: 300;
+      color: var(--warm-cream);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .nl-header p {
+      font-size: 18px;
+      font-weight: 300;
+      color: rgba(250, 247, 242, 0.65);
+      line-height: 1.75;
+    }
+
+    .nl-divider {
+      width: 48px;
+      height: 1px;
+      background: var(--accent-gold);
+      margin: 20px auto;
+      opacity: 0.5;
+    }
+
+    .nl-form {
+      display: flex;
+      gap: 0;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .nl-input {
+      flex: 1;
+      padding: 16px 22px;
+      background: rgba(250, 247, 242, 0.07);
+      border: 1px solid rgba(168, 146, 110, 0.30);
+      border-right: none;
+      color: var(--warm-cream);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 300;
+      outline: none;
+      transition: background 0.2s ease, border-color 0.2s ease;
+      min-width: 0;
+    }
+
+    .nl-input::placeholder {
+      color: rgba(250, 247, 242, 0.38);
+    }
+
+    .nl-input:focus {
+      border-color: rgba(168, 146, 110, 0.60);
+      background: rgba(250, 247, 242, 0.11);
+    }
+
+    .nl-input:last-of-type {
+      border-right: 1px solid rgba(168, 146, 110, 0.30);
+      border-left: none;
+    }
+
+    .nl-input:last-of-type:focus {
+      border-color: rgba(168, 146, 110, 0.60);
+    }
+
+    .nl-btn {
+      padding: 16px 36px;
+      background: var(--accent-gold);
+      color: var(--warm-cream);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      border: 1px solid var(--accent-gold);
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.2s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .nl-btn:hover {
+      background: #967e5c;
+      border-color: #967e5c;
+      transform: translateY(-1px);
+    }
+
+    /* ─── FOOTER ─────────────────────────────────────────────────── */
+    footer {
+      background: #4a3f38;
+      padding: 64px 40px 40px;
+    }
+
+    .footer-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      margin-bottom: 40px;
+    }
+
+    .footer-brand-name {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--warm-cream);
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+
+    .footer-brand-sub {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 20px;
+    }
+
+    .footer-tagline {
+      font-size: 16px;
+      font-weight: 300;
+      line-height: 1.75;
+      color: rgba(250, 247, 242, 0.45);
+      max-width: 220px;
+    }
+
+    .footer-col-title {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(250, 247, 242, 0.4);
+      margin-bottom: 20px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-links a {
+      font-size: 13px;
+      font-weight: 300;
+      color: rgba(250, 247, 242, 0.6);
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--warm-cream);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-copy {
+      font-size: 12px;
+      font-weight: 300;
+      color: rgba(250, 247, 242, 0.3);
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-social a {
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(250, 247, 242, 0.5);
+      transition: color 0.2s ease;
+    }
+
+    .footer-social a:hover {
+      color: var(--accent-gold);
+    }
+
+    /* ─── FADE-IN ────────────────────────────────────────────────── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .fade-in-delay-1 {
+      transition-delay: 0.1s;
+    }
+
+    .fade-in-delay-2 {
+      transition-delay: 0.2s;
+    }
+
+    .fade-in-delay-3 {
+      transition-delay: 0.3s;
+    }
+
+    /* ─── RESPONSIVE ────────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+
+      .bio-grid,
+      .bio-grid.reverse {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .bio-grid.reverse .bio-img-col,
+      .bio-grid.reverse .bio-txt-col {
+        order: unset;
+      }
+
+      .bio-img-col::after {
+        display: none;
+      }
+
+      .bio-img-col img {
+        min-height: 420px;
+        height: 460px;
+      }
+
+      .bio-txt-col {
+        padding: 48px 0 0;
+      }
+
+      .cred-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .blog-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 36px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-toggle {
+        display: flex;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 72px;
+        left: 0;
+        width: 100%;
+        max-height: 0;
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(45px);
+        -webkit-backdrop-filter: blur(45px);
+        flex-direction: column;
+        align-items: center;
+        gap: 28px;
+        transition: max-height 0.5s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.3s ease;
+        z-index: 105;
+        padding: 0;
+        overflow: hidden;
+        opacity: 0;
+        pointer-events: none;
+        border-bottom: 1px solid rgba(168, 146, 110, 0.1);
+      }
+
+      .nav-links.active {
+        max-height: 80vh;
+        opacity: 1;
+        pointer-events: auto;
+        padding: 40px 24px;
+      }
+
+      .nav-links a {
+        font-size: 17px;
+        letter-spacing: 0.15em;
+        color: #000000 !important;
+        font-weight: 500;
+      }
+
+      .nav-cta {
+        display: none;
+      }
+
+      .nav-inner {
+        padding: 0 24px;
+      }
+
+      .mobile-only {
+        display: block;
+      }
+
+      .bio-inner,
+      .cred-inner,
+      .blog-inner,
+      .nl-inner {
+        padding: 0 24px;
+      }
+
+      .bio-section {
+        padding: 64px 0;
+      }
+
+      #credentials {
+        padding: 64px 0;
+      }
+
+      #featured-blog {
+        padding: 64px 0;
+      }
+
+      #newsletter {
+        padding: 72px 0;
+      }
+
+      .cred-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .blog-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
+      }
+
+      .nl-form {
+        flex-direction: column;
+      }
+
+      .nl-input {
+        border-right: 1px solid rgba(168, 146, 110, 0.30) !important;
+        border-left: 1px solid rgba(168, 146, 110, 0.30) !important;
+        width: 100%;
+      }
+
+      .nl-btn {
+        width: 100%;
+        text-align: center;
+      }
+
+      .page-hero-content {
+        padding: 140px 24px 100px;
+      }
+
+      .page-hero-headline {
+        font-size: clamp(44px, 12vw, 72px);
+        color: #fff;
+      }
+
+      .page-hero-sub {
+        font-size: 20px;
+      }
+
+      footer {
+        padding: 56px 24px 36px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .footer-top {
+        grid-template-columns: 1fr;
+      }
+
+      .nl-header h2 {
+        font-size: clamp(26px, 8vw, 36px);
+      }
+    }
+
+
+
+    .sub-note {
+      font-family: var(--font-sans) !important;
+      font-size: 17px !important;
+      font-weight: 500 !important;
+      letter-spacing: 0.18em !important;
+      text-transform: uppercase !important;
+      color: var(--accent-gold) !important;
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ░░ NAVIGATION ░░ -->
+  <div class="nav-overlay" id="nav-overlay"></div>
+  <nav id="top-nav">
+    <div class="nav-inner">
+      <a href="https://www.theiamproject.com/" class="nav-logo" id="nav-logo">
+        <span class="nav-logo-main">THE I AM</span>
+        <span class="nav-logo-sub">Project</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="https://david-gilks.mykajabi.com/p/about-david" id="nav-about" class="active">About David</a></li>
+        <li><a href="https://david-gilks.mykajabi.com/p/testimonials" id="nav-testimonials">Testimonials</a></li>
+        <li><a href="https://www.theiamproject.com/david-book" id="nav-book">New Release</a></li>
+        <li><a href="https://www.theiamproject.com/blog" id="nav-blog">Blog</a></li>
+      </ul>
+
+      <div class="nav-cta">
+        <a href="#newsletter" class="nav-newsletter" id="nav-newsletter-link">Join the Newsletter</a>
+        <a href="https://www.theiamproject.com/p/contact-us" class="nav-register" id="nav-get-started">Contact Us</a>
+      </div>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle Navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+
+  <!-- ░░ PAGE HERO ░░ -->
+  <section id="page-hero">
+    <div class="page-hero-bg"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <p class="page-hero-eyebrow fade-in">The Founder</p>
+      <h1 class="page-hero-headline fade-in fade-in-delay-1">
+        About <em>David</em>
+      </h1>
+      <p class="page-hero-sub fade-in fade-in-delay-2">
+        Behavioral transformation expert. Neuroscience-informed coach. Founder of The I AM Project.
+      </p>
+    </div>
+  </section>
+
+
+  <!-- ░░ BIO — Opening ░░ -->
+  <section class="bio-section">
+    <div class="bio-inner">
+      <div class="bio-grid">
+        <div class="bio-txt-col">
+          <div class="bio-section-head fade-in">
+            <p class="section-label sub-note">The Beginning</p>
+            <h2 class="serif-heading" style="font-size:clamp(30px,3.5vw,46px);">A life shaped by adversity and purpose
+            </h2>
+            <div class="ornament"></div>
+          </div>
+          <p class="fade-in">C. David Gilks is an internationally recognized expert in behavioral transformation,
+            neuroscience-informed coaching, and integrated health systems. Born in 1965 in rural Newcastle, Canada,
+            David's early life was marked by adversity formative challenges that would later become the foundation for
+            his life's work.</p>
+          <br>
+          <p class="fade-in fade-in-delay-1">At 28, while living in southern Portugal and drifting through life, David
+            was struck by a realization: <em>If his presence didn't make a difference, then his absence wouldn't
+              either.</em> That moment of clarity sparked a radical return to purpose. He returned to Canada and began
+            rebuilding his life from the ground up.</p>
+        </div>
+        <div class="bio-img-col fade-in fade-in-delay-2">
+          <img
+            src="https://kajabi-storefronts-production.kajabi-cdn.com/kajabi-storefronts-production/themes/566946/settings_images/Holds2pDTGHv4bFpZPCg_6.jpg"
+            alt="David Gilks" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ░░ BIO — Natural Health to Fitness ░░ -->
+  <section class="bio-section bg-cream">
+    <div class="bio-inner">
+      <div class="bio-grid reverse">
+        <div class="bio-img-col fade-in">
+          <img src="davidTeaching.png" alt="David Gilks — competitive bodybuilding" loading="lazy" />
+        </div>
+        <div class="bio-txt-col">
+          <div class="bio-section-head fade-in">
+            <p class="section-label sub-note">The Journey</p>
+            <h2 class="serif-heading" style="font-size:clamp(30px,3.5vw,46px);">From natural health care to elite
+              performance</h2>
+            <div class="ornament"></div>
+          </div>
+          <p class="fade-in">David's journey began in natural health care, where he completed a three-year internship
+            and earned accreditations as a Chartered Herbalist and Bio-Kinesiologist. His path led him into the fitness
+            industry, where he evolved into a highly respected authority in health, wellness, and rehabilitation. Under
+            the mentorship of Dr. Michael Jones (former professor at Berkeley), David ran a successful private Medical
+            Fitness Centre in Nanaimo, BC for over 16 years.</p>
+          <br>
+          <p class="fade-in fade-in-delay-1">In his late 40s, David entered the world of competitive bodybuilding,
+            earning eleven podium finishes including national-level representation for Canada in the IFBB. His
+            physical success became a metaphor for deeper truths: that transformation is possible at any age, and that
+            identity is not fixed it's trainable.</p>
+          <div class="pull-quote fade-in fade-in-delay-2">
+            <p>"Transformation is possible at any age. Identity is not fixed it is trainable."</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ░░ BIO — Cog-Kinetics & The I AM Project ░░ -->
+  <section class="bio-section">
+    <div class="bio-inner">
+      <div class="bio-section-head fade-in" style="text-align:center; max-width:700px; margin: 0 auto 52px;">
+        <p class="section-label sub-note">The Work</p>
+        <h2 class="serif-heading" style="font-size:clamp(30px,3.5vw,46px);">Founding The I AM Project</h2>
+        <div class="ornament" style="margin: 20px auto;"></div>
+      </div>
+      <div class="bio-block">
+        <p class="fade-in">With over 30 years of professional experience, David began to observe a crucial insight:
+          physical transformation is impossible without cognitive and emotional integration. His early discoveries
+          around neuroplasticity, faulty neural maps, and imbalanced training patterns led to the development of
+          <em>Cog-Kinetics,</em> a think–feel–do methodology proven effective in a small university study in 2007. This
+          pioneering model validated what David had long observed: real change begins in the brain.
+        </p>
+        <br>
+        <p class="fade-in fade-in-delay-1">As his work evolved, so did his vision. David founded <strong>The I AM
+            Project</strong> — a neuroscience-based, spiritually grounded framework for transformation that merges
+          movement, mindset, and meaning. Drawing from ancient wisdom, modern neuroscience, and a deep understanding of
+          human behavior, The I AM Project helps clients recalibrate their identity at the deepest level — physical,
+          emotional, and spiritual.</p>
+        <br>
+        <p class="fade-in fade-in-delay-2">Today, David's work spans the globe, guiding executives, athletes, and
+          everyday seekers through structured transformation processes rooted in character, clarity, and core strength.
+          His central message remains: <em>You're not broken. You're just overdue for a recalibration.</em></p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ░░ CREDENTIALS STRIP ░░ -->
+  <section id="credentials">
+    <div class="cred-inner">
+      <div class="cred-head fade-in">
+        <p class="section-label" style="text-align:center;">Experience &amp; Credentials</p>
+        <h2>30+ years of integrated expertise</h2>
+        <div class="ornament"></div>
+      </div>
+      <div class="cred-grid">
+        <div class="cred-card fade-in">
+          <div class="cred-number">30+</div>
+          <div class="cred-label">Years of Experience</div>
+          <p class="cred-desc">Over three decades of professional practice spanning natural health, fitness,
+            rehabilitation, and behavioral coaching.</p>
+        </div>
+        <div class="cred-card fade-in fade-in-delay-1">
+          <div class="cred-number">11</div>
+          <div class="cred-label">Podium Finishes</div>
+          <p class="cred-desc">National-level competitive bodybuilding representation for Canada in the IFBB — proof
+            that identity is trainable at any age.</p>
+        </div>
+        <div class="cred-card fade-in fade-in-delay-2">
+          <div class="cred-number">16+</div>
+          <div class="cred-label">Years — Medical Fitness Centre</div>
+          <p class="cred-desc">Ran a successful private Medical Fitness Centre in Nanaimo, BC under the mentorship of
+            Dr. Michael Jones (Berkeley).</p>
+        </div>
+        <div class="cred-card fade-in">
+          <div class="cred-number">CH</div>
+          <div class="cred-label">Chartered Herbalist &amp; Bio-Kinesiologist</div>
+          <p class="cred-desc">Accredited after a three-year internship in natural health care — the foundation of his
+            integrated health approach.</p>
+        </div>
+        <div class="cred-card fade-in fade-in-delay-1">
+          <div class="cred-number">MEDP</div>
+          <div class="cred-label">Medical Exercise Program Director</div>
+          <p class="cred-desc">Certified MEDP with advanced training in Neurolinguistics and the behavioral integration
+            of mind and body.</p>
+        </div>
+        <div class="cred-card fade-in fade-in-delay-2">
+          <div class="cred-number">&#8734;</div>
+          <div class="cred-label">Global Reach</div>
+          <p class="cred-desc">Guiding executives, athletes, and everyday seekers worldwide through structured
+            transformation processes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ░░ FEATURED BLOG POSTS ░░ -->
+  <section id="featured-blog">
+    <div class="blog-inner">
+      <div class="blog-head fade-in">
+        <p class="section-label">Insights</p>
+        <h2>FEATURED BLOG POSTS</h2>
+      </div>
+      <div class="blog-grid">
+        <a href="https://david-gilks.mykajabi.com/blog/the-life-you-want-requires-a-stronger-center"
+          class="blog-card fade-in" id="blog-card-1">
+          <img class="blog-card-img"
+            src="https://kajabi-storefronts-production.kajabi-cdn.com/kajabi-storefronts-production/file-uploads/blogs/7459/images/7720fb-c03d-a1fe-a08-c78b3ad1a7_Morning_ascent_over_misty_mountains.png"
+            alt="The Life You Want Requires a Stronger Center" loading="lazy" />
+          <div class="blog-card-body">
+            <h3 class="blog-card-title">The Life You Want Requires a Stronger Center</h3>
+          </div>
+        </a>
+        <a href="https://david-gilks.mykajabi.com/blog/reset-your-brain-reset-your-life"
+          class="blog-card fade-in fade-in-delay-1" id="blog-card-2">
+          <img class="blog-card-img"
+            src="https://kajabi-storefronts-production.kajabi-cdn.com/kajabi-storefronts-production/file-uploads/blogs/7459/images/deb1147-d3ae-7622-8117-c257d33b13_ChatGPT_Image_Aug_1_2025_01_30_01_PM.png"
+            alt="Reset Your Brain, Reset Your Life" loading="lazy" />
+          <div class="blog-card-body">
+            <h3 class="blog-card-title">Reset Your Brain, Reset Your Life</h3>
+          </div>
+        </a>
+        <a href="https://david-gilks.mykajabi.com/blog/resetting-the-brain-the-missing-link-in-personal-transformation"
+          class="blog-card fade-in fade-in-delay-2" id="blog-card-3">
+          <img class="blog-card-img"
+            src="https://kajabi-storefronts-production.kajabi-cdn.com/kajabi-storefronts-production/file-uploads/blogs/7459/images/6f62fba-050-860d-efe-d71e464550e_ChatGPT_Image_Aug_1_2025_01_30_01_PM.png"
+            alt="Resetting the Brain: The Missing Link in Personal Transformation" loading="lazy" />
+          <div class="blog-card-body">
+            <h3 class="blog-card-title">Resetting the Brain: The Missing Link in Personal Transformation</h3>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ░░ NEWSLETTER OPT-IN ░░ -->
+  <section id="newsletter">
+    <div class="nl-inner">
+      <div class="nl-header fade-in">
+        <p class="section-label">Stay Connected</p>
+        <h2>Insights for the journey ahead</h2>
+        <div class="nl-divider"></div>
+        <p>Reflections on identity, coherence, emotional steadiness, and lasting change for people who are tired of
+          collecting wisdom and ready to embody it.</p>
+      </div>
+      <form class="nl-form fade-in fade-in-delay-1" action="https://www.theiamproject.com/forms/121179/form_submissions"
+        method="POST" id="about-nl-form">
+        <input type="hidden" name="form_submission[landing_page_id]" value="293291">
+        <input type="text" name="website_url" style="display:none" tabindex="-1" autocomplete="off">
+        <input type="text" name="form_submission[name]" placeholder="First Name" required class="nl-input"
+          id="nl-name" />
+        <input type="email" name="form_submission[email]" placeholder="Email Address" required class="nl-input"
+          id="nl-email" />
+        <button type="submit" class="nl-btn" id="nl-submit">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+
+  <!-- ░░ FOOTER ░░ -->
+  <footer id="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <p class="footer-brand-name">THE I AM</p>
+          <p class="footer-brand-sub">Project</p>
+          <p class="footer-tagline">Rebuilding clarity, coherence, and identity from the center outward.</p>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Navigate</p>
+          <ul class="footer-links">
+            <li><a href="https://david-gilks.mykajabi.com/p/about-david" id="footer-about">About David</a></li>
+            <li><a href="https://david-gilks.mykajabi.com/p/testimonials" id="footer-testimonials">Testimonials</a></li>
+            <li><a href="https://www.theiamproject.com/david-book" id="footer-book">New Release</a></li>
+            <li><a href="https://www.theiamproject.com/Store" id="footer-store">Store</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Connect</p>
+          <ul class="footer-links">
+            <li><a href="#newsletter" id="footer-newsletter">Newsletter</a></li>
+            <li><a href="https://www.theiamproject.com/blog" id="footer-blog">Blog</a></li>
+            <li><a href="https://www.theiamproject.com/p/contact-us" id="footer-contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Social</p>
+          <ul class="footer-links">
+            <li><a href="https://www.instagram.com/davidgilks/" id="footer-instagram">Instagram</a></li>
+            <li><a href="https://www.linkedin.com/in/dgilks/" id="footer-linkedin">LinkedIn</a></li>
+            <li><a href="https://www.youtube.com/user/daulz" id="footer-youtube">YouTube</a></li>
+            <li><a href="https://twitter.com/davidgilks1" id="footer-twitter">Twitter / X</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; 2026 The I AM Project. All rights reserved.</p>
+        <div class="footer-social">
+          <a href="https://www.theiamproject.com/pages/privacy-policy" id="footer-privacy">Privacy</a>
+          <a href="https://www.theiamproject.com/pages/terms" id="footer-terms">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <script>
+    /* ─── MOBILE MENU TOGGLE ─────────────────────────────── */
+    const navToggle = document.getElementById('nav-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    const navItems = document.querySelectorAll('.nav-links a');
+    const navOverlay = document.getElementById('nav-overlay');
+
+    if (navToggle && navLinks) {
+      const toggleMenu = () => {
+        navToggle.classList.toggle('active');
+        navLinks.classList.toggle('active');
+      };
+      const closeMenu = () => {
+        navToggle.classList.remove('active');
+        navLinks.classList.remove('active');
+      };
+
+      navToggle.addEventListener('click', toggleMenu);
+      if (navOverlay) navOverlay.addEventListener('click', closeMenu);
+      navItems.forEach(l => l.addEventListener('click', closeMenu));
+    }
+
+    /* ─── NAV SCROLL ─────────────────────────────────────── */
+    const nav = document.getElementById('top-nav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        nav.style.background = 'rgba(250, 247, 242, 0.97)';
+        nav.style.boxShadow = '0 1px 20px rgba(61,56,52,0.08)';
+      } else {
+        nav.style.background = 'rgba(250, 247, 242, 0.92)';
+        nav.style.boxShadow = 'none';
+      }
+    }, { passive: true });
+
+    /* ─── SCROLL FADE-IN ─────────────────────────────────── */
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    fadeEls.forEach(el => observer.observe(el));
+
+    /* ─── NEWSLETTER FORM ────────────────────────────────── */
+    const nlForm = document.getElementById('about-nl-form');
+    if (nlForm) {
+      nlForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const btn = this.querySelector('.nl-btn');
+        btn.disabled = true;
+        btn.innerText = 'Submitting…';
+
+        fetch(this.action, { method: 'POST', body: new FormData(this) })
+          .finally(() => {
+            this.innerHTML = '<p style="color:#FAF7F2;font-family:var(--font-serif);font-size:1.1rem;padding:14px 0;">&#10003; Thanks for joining! Check your inbox for a welcome email.</p>';
+          });
+      });
+    }
+  </script>
+
+</body>
+
+</html>
